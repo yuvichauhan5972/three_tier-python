@@ -1,3 +1,4 @@
+
 services:
   frontend:
     image: ${DOCKERHUB_USERNAME}/python-three-tier-frontend:latest
@@ -34,7 +35,9 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p"$$MYSQL_ROOT_PASSWORD""]
+      test:
+        - CMD-SHELL
+        - 'mysqladmin ping -h localhost -uroot -p"$${MYSQL_ROOT_PASSWORD}"'
       interval: 10s
       timeout: 5s
       retries: 15
